@@ -1,0 +1,283 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Client {
+  contactEmail: String
+  contactPhone: String
+  createdAt: DateTime!
+  id: Int!
+  isActive: Boolean!
+  name: String!
+  taxId: String
+}
+
+input CreateClientInput {
+  contactEmail: String
+  contactPhone: String
+  isActive: Boolean = true
+  name: String!
+  taxId: String
+}
+
+input CreateDriverInput {
+  name: String!
+  nationalId: String!
+  phone: String
+  status: DriverStatus! = AVAILABLE
+}
+
+input CreateInventoryInput {
+  itemId: Int
+  locationId: Int
+  quantity: Int!
+}
+
+input CreateItemInput {
+  customAttributes: JSON
+  name: String!
+  sku: String!
+}
+
+input CreateLocationInput {
+  address: String!
+  clientId: Int
+  name: String!
+  type: LocationType!
+}
+
+input CreateTripInput {
+  actualArrival: DateTime
+  destinationLocationId: Int
+  driverId: Int
+  estimatedDeparture: DateTime
+  items: [CreateTripItemInput!]
+  originLocationId: Int
+  status: TripStatus! = PENDING
+  vehicleId: Int
+}
+
+input CreateTripItemInput {
+  itemId: Int!
+  quantity: Int!
+}
+
+input CreateVehicleInput {
+  capacityKg: Float
+  capacityVolume: Float
+  owner: String
+  plate: String!
+  status: VehicleStatus! = AVAILABLE
+  type: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Driver {
+  createdAt: DateTime!
+  id: Int!
+  name: String!
+  nationalId: String!
+  phone: String
+  status: DriverStatus!
+}
+
+enum DriverStatus {
+  AVAILABLE
+  INACTIVE
+  IN_TRANSIT
+}
+
+type Inventory {
+  id: Int!
+  item: Item
+  itemId: Int
+  location: Location
+  locationId: Int
+  quantity: Int!
+  updatedAt: DateTime!
+}
+
+type Item {
+  createdAt: DateTime!
+  customAttributes: JSON
+  id: Int!
+  name: String!
+  sku: String!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+type Location {
+  address: String!
+  client: Client
+  clientId: Int
+  createdAt: DateTime!
+  id: Int!
+  name: String!
+  type: LocationType!
+}
+
+enum LocationType {
+  CLIENT
+  EXTERNAL_WAREHOUSE
+  FACTORY
+  INTERNAL_WAREHOUSE
+}
+
+type Mutation {
+  createClient(createClientInput: CreateClientInput!): Client!
+  createDriver(createDriverInput: CreateDriverInput!): Driver!
+  createInventory(createInventoryInput: CreateInventoryInput!): Inventory!
+  createItem(createItemInput: CreateItemInput!): Item!
+  createLocation(createLocationInput: CreateLocationInput!): Location!
+  createTrip(createTripInput: CreateTripInput!): Trip!
+  createVehicle(createVehicleInput: CreateVehicleInput!): Vehicle!
+  removeClient(id: Int!): Client!
+  removeDriver(id: Int!): Driver!
+  removeInventory(id: Int!): Inventory!
+  removeItem(id: Int!): Item!
+  removeLocation(id: Int!): Location!
+  removeTrip(id: Int!): Trip!
+  removeVehicle(id: Int!): Vehicle!
+  updateClient(updateClientInput: UpdateClientInput!): Client!
+  updateDriver(updateDriverInput: UpdateDriverInput!): Driver!
+  updateInventory(updateInventoryInput: UpdateInventoryInput!): Inventory!
+  updateItem(updateItemInput: UpdateItemInput!): Item!
+  updateLocation(updateLocationInput: UpdateLocationInput!): Location!
+  updateTrip(updateTripInput: UpdateTripInput!): Trip!
+  updateVehicle(updateVehicleInput: UpdateVehicleInput!): Vehicle!
+}
+
+type Query {
+  client(id: Int!): Client!
+  clients: [Client!]!
+  driver(id: Int!): Driver!
+  drivers: [Driver!]!
+  inventory: [Inventory!]!
+  inventoryItem(id: Int!): Inventory!
+  item(id: Int!): Item!
+  items: [Item!]!
+  location(id: Int!): Location!
+  locations: [Location!]!
+  trip(id: Int!): Trip!
+  trips: [Trip!]!
+  vehicle(id: Int!): Vehicle!
+  vehicles: [Vehicle!]!
+}
+
+type Trip {
+  actualArrival: DateTime
+  createdAt: DateTime!
+  destination: Location
+  destinationLocationId: Int
+  driver: Driver
+  driverId: Int
+  estimatedDeparture: DateTime
+  id: Int!
+  items: [TripItem!]
+  origin: Location
+  originLocationId: Int
+  status: TripStatus!
+  vehicle: Vehicle
+  vehicleId: Int
+}
+
+type TripItem {
+  id: Int!
+  item: Item
+  itemId: Int
+  quantity: Int!
+  tripId: Int
+}
+
+enum TripStatus {
+  CANCELLED
+  DELIVERED
+  IN_PROGRESS
+  PENDING
+}
+
+input UpdateClientInput {
+  contactEmail: String
+  contactPhone: String
+  id: Int!
+  isActive: Boolean = true
+  name: String
+  taxId: String
+}
+
+input UpdateDriverInput {
+  id: Int!
+  name: String
+  nationalId: String
+  phone: String
+  status: DriverStatus = AVAILABLE
+}
+
+input UpdateInventoryInput {
+  id: Int!
+  itemId: Int
+  locationId: Int
+  quantity: Int
+}
+
+input UpdateItemInput {
+  customAttributes: JSON
+  id: Int!
+  name: String
+  sku: String
+}
+
+input UpdateLocationInput {
+  address: String
+  clientId: Int
+  id: Int!
+  name: String
+  type: LocationType
+}
+
+input UpdateTripInput {
+  actualArrival: DateTime
+  destinationLocationId: Int
+  driverId: Int
+  estimatedDeparture: DateTime
+  id: Int!
+  items: [CreateTripItemInput!]
+  originLocationId: Int
+  status: TripStatus = PENDING
+  vehicleId: Int
+}
+
+input UpdateVehicleInput {
+  capacityKg: Float
+  capacityVolume: Float
+  id: Int!
+  owner: String
+  plate: String
+  status: VehicleStatus = AVAILABLE
+  type: String
+}
+
+type Vehicle {
+  capacityKg: Float
+  capacityVolume: Float
+  createdAt: DateTime!
+  id: Int!
+  owner: String
+  plate: String!
+  status: VehicleStatus!
+  type: String
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  EN_ROUTE
+  MAINTENANCE
+}
